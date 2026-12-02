@@ -5,7 +5,7 @@
   home.homeDirectory = "/home/pitichicken";
 
   home.stateVersion = "25.11";
-
+  home.sessionPath = [ "$HOME/.local/bin" ];
   home.packages = with pkgs; [
     wget
     tree
