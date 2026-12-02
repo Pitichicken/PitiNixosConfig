@@ -5,7 +5,13 @@
   home.homeDirectory = "/home/pitichicken";
 
   home.stateVersion = "25.11";
+  
+  programs.bash.enable = true;
+  programs.bash.initExtra = ''
+  export PATH="$HOME/.local/bin:$PATH"
+'';
   home.sessionPath = [ "$HOME/.local/bin" ];
+  
   home.packages = with pkgs; [
     wget
     tree
