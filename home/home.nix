@@ -30,7 +30,7 @@
 
     git
     nodejs_22
-    dotnetCorePackages.sdk_8_0
+    dotnetCorePackages.sdk_10_0
     powershell
     libsecret
   ];
