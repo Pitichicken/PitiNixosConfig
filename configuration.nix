@@ -67,6 +67,7 @@
   };
 
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = [ pkgs.icu ];
 
   boot.kernel.sysctl."kernel.yama.ptrace_scope" = 0;
 
