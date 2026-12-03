@@ -10,8 +10,9 @@
   programs.bash.initExtra = ''
   export PATH="$HOME/.local/bin:$PATH"
 '';
-  home.sessionPath = [ "$HOME/.local/bin" ];
-  
+  home.sessionPath = [ "$HOME/.local/bin" "$HOME/.local/share/dotnetup/dotnet" ];
+  home.sessionVariables.DOTNET_ROOT = "$HOME/.local/share/dotnetup/dotnet";
+
   home.packages = with pkgs; [
     wget
     tree
@@ -30,7 +31,6 @@
 
     git
     nodejs_22
-    dotnetCorePackages.sdk_10_0
     powershell
     libsecret
   ];
