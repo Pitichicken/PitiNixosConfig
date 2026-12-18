@@ -10,7 +10,8 @@
   programs.bash.initExtra = ''
   export PATH="$HOME/.local/bin:$PATH"
 '';
-  home.sessionPath = [ "$HOME/.local/bin" "$HOME/.local/share/dotnetup/dotnet" ];
+  # dotnetup: SDK + the dotnetup binary itself (replaces the block dotnetup injects into .bashrc)
+  home.sessionPath = [ "$HOME/.local/bin" "$HOME/.local/share/dotnetup/dotnet" "$HOME/.dotnetup" ];
   home.sessionVariables.DOTNET_ROOT = "$HOME/.local/share/dotnetup/dotnet";
 
   home.packages = with pkgs; [
@@ -27,6 +28,7 @@
     pavucontrol
     flameshot
     brightnessctl
+    fuzzel
 
 
     git
@@ -39,5 +41,6 @@
     ./alacritty.nix
     ./git.nix
     ./shell.nix
+    ./hyprland.nix
   ];
 }
