@@ -1,0 +1,84 @@
+(defvar sao_cat "")
+
+(defpoll sao_stats
+    :interval "5s"
+    :initial '{"name":"","lv":0,"lvclass":"healthy","hp":0,"hpclass":"healthy"}'
+    "sao-stats")
+
+;eventboxes draw no background, the box inside does
+(defwindow sao-backdrop
+    :monitor 0
+    :geometry (geometry :width "100%" :height "100%" :anchor "center")
+    :stacking "overlay"
+    :exclusive false
+    :focusable false
+    :namespace "sao-backdrop"
+    (eventbox :onclick "sao-menu close"
+        (box :class "backdrop" :hexpand true :vexpand true)))
+
+(defwindow sao-menu
+    :monitor 0
+    :geometry (geometry :x "7%" :y "0%" :anchor "left center")
+    :stacking "overlay"
+    :exclusive false
+    :focusable false
+    :namespace "sao-menu"
+    (sao-menu))
+
+(defwidget sao-menu []
+    (box :class "sao" :orientation "h" :space-evenly false :spacing 22
+        (box :orientation "v" :space-evenly false :spacing 14 :valign "center"
+            (cat-button :id "apps" :icon "󰀻" :tip "Applications")
+            (cat-button :id "tools" :icon "󰒓" :tip "Outils")
+            (cat-button :id "system" :icon "󱄅" :tip "Système")
+            (cat-button :id "power" :icon "󰐥" :tip "Énergie"))
+        (box :orientation "v" :space-evenly false :spacing 10 :valign "center"
+            (profile)
+            (panel :id "apps" :title "APPLICATIONS"
+                (item :icon "󰈹" :label "Firefox" :action "firefox")
+                (item :icon "󰨞" :label "VS Code" :action "code")
+                (item :icon "󰆍" :label "Terminal" :action "terminal")
+                (item :icon "󰍉" :label "Toutes les applis" :action "launcher"))
+            (panel :id "tools" :title "OUTILS"
+                (item :icon "󰹑" :label "Capture d'écran" :action "screenshot")
+                (item :icon "󰕾" :label "Son" :action "volume")
+                (item :icon "󰂯" :label "Bluetooth" :action "bluetooth")
+                (item :icon "󰖩" :label "Réseau" :action "network"))
+            (panel :id "system" :title "SYSTÈME"
+                (item :icon "󰑓" :label "Rebuild NixOS" :action "rebuild")
+                (item :icon "󰉋" :label "Config /etc/nixos" :action "config")
+                (item :icon "󰜉" :label "Recharger Hyprland" :action "reload"))
+            (panel :id "power" :title "ÉNERGIE"
+                (item :icon "󰌾" :label "Verrouiller" :action "lock")
+                (item :icon "󰒲" :label "Veille" :action "suspend")
+                (item :icon "󰍃" :label "Déconnexion" :action "logout")
+                (item :icon "󰜉" :label "Redémarrer" :action "reboot")
+                (item :icon "󰐥" :label "Éteindre" :action "shutdown")))))
+
+(defwidget cat-button [id icon tip]
+    (button :class "cat ${sao_cat == id ? 'active' : ''}"
+        :tooltip tip
+        :onclick "eww update sao_cat=${sao_cat == id ? '' : id}"
+        (label :text icon)))
+
+(defwidget profile []
+    (box :class "profile" :orientation "v" :space-evenly false :spacing 8
+        (box :orientation "h" :space-evenly false
+            (label :class "name" :text {sao_stats.name} :halign "start" :hexpand true)
+            (label :class "lv ${sao_stats.lvclass}" :text "Lv.${sao_stats.lv}"))
+        (box :orientation "h" :space-evenly false :spacing 10
+            (label :class "hp-label ${sao_stats.hpclass}" :text "HP")
+            (progress :class "hp ${sao_stats.hpclass}" :value {sao_stats.hp} :orientation "h" :hexpand true :valign "center")
+            (label :class "hp-num ${sao_stats.hpclass}" :text "${sao_stats.hp}/100"))))
+
+(defwidget panel [id title]
+    (revealer :reveal {sao_cat == id} :transition "slidedown" :duration "220ms"
+        (box :class "panel" :orientation "v" :space-evenly false :spacing 2
+            (label :class "panel-title" :text title :halign "start")
+            (children))))
+
+(defwidget item [icon label action]
+    (button :class "item" :onclick "sao-menu do ${action}"
+        (box :orientation "h" :space-evenly false :spacing 12
+            (label :class "item-icon" :text icon)
+            (label :class "item-label" :text label :halign "start"))))
