@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
     gtk={
@@ -11,6 +11,7 @@
             name="Papirus-Dark";
             package=pkgs.papirus-icon-theme;
         };
+        gtk4.theme=config.gtk.theme;
         font={
             name="Lexend";
             size=10;
